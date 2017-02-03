@@ -3,7 +3,8 @@
 记录阅读代码的过程。
 # 阅读README
 首先在github上fork了rocksdb，在网页上查看了根目录下的几个md，了解rocksdb的基本信息。
-# 使用vim浏览源代码根目录下的子目录
+# 浏览各子目录
+使用vim浏览源代码根目录下的子目录
 ## arcanist_util
 猜测是fb为rocksdb单独搞的一套代码风格检查小工具。
 ## build_tools
