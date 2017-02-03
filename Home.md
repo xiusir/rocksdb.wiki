@@ -1,43 +1,43 @@
-Welcome to the rocksdb wiki!
-
-# 代码阅读
-
-## 首先在github上fork了rocksdb，在网页上查看了根目录下的几个md，了解rocksdb的基本信息。
-## 使用vim浏览源代码根目录下的子目录
-### arcanist_util
+代码阅读笔记
+=============
+记录阅读代码的过程。
+# 阅读README
+首先在github上fork了rocksdb，在网页上查看了根目录下的几个md，了解rocksdb的基本信息。
+# 使用vim浏览源代码根目录下的子目录
+## arcanist_util
 猜测是fb为rocksdb单独搞的一套代码风格检查小工具。
-### build_tools
+## build_tools
 顾名思义build工具，一系列小脚本，包括以来检察、dockerbuild、并行编译、持续基础、回归测试等脚本。
-### cmake
+## cmake
 编译环境所需要的外部依赖的cmake脚本
-### coverage
+## coverage
 代码覆盖率
 
-### db * TODO
+## db * TODO
 正经代码
 
-### docs
+## docs
 文档
-### examples * TODO
+## examples * TODO
 使用rocksdb的样例代码
-### hdfs
+## hdfs
 hdfs扩展，使得rocksdb可以在HDFS存储文件。
 ### include * TODO
 对外暴露的headers
-### java
+## java
 Rocksdb的java实现
-### memtable * TODO
+## memtable * TODO
 重要的内存数据结构，如跳表、哈希-链表、哈希-跳表等。
-### port * TODO
+## port * TODO
 跨平台适配代码，使得db代码能够在win, *nix等平台正常编译、构建、运行。
-### table * TODO
+## table * TODO
 存储层 table, block 的代码实现
 
-### third-party
+## third-party
 第三方代码，辅助工具，如gtest, fbson。
-### tools
+## tools
 辅助工具代码，如性能测试、dump测试、回归测试等
-### util * TODO
+## util * TODO
 通用功能代码
-### utilities * TODO
+## utilities * TODO
 Rocksdb的各种附加功能特性，没有细看。。。
