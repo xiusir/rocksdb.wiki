@@ -23,8 +23,11 @@
 使用rocksdb的样例代码
 ## hdfs
 hdfs扩展，使得rocksdb可以在HDFS存储文件。
+
 ### include * TODO
 对外暴露的headers
+
+
 ## java
 Rocksdb的java实现
 ## memtable (第一遍粗读)
@@ -45,6 +48,7 @@ Rocksdb的java实现
 ## tools
 辅助工具代码，如性能测试、dump测试、回归测试等
 ## util * TODO
-通用功能代码
+辅助功能代码
+* aligned_buffer.h - 管理一块对齐的内存buffer，主要用于direct I/O。
 ## utilities * TODO
 Rocksdb的各种附加功能特性，没有细看。。。
