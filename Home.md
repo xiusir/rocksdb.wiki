@@ -29,11 +29,11 @@ hdfs扩展，使得rocksdb可以在HDFS存储文件。
 Rocksdb的java实现
 ## memtable * TODO
 重要的内存数据结构，如跳表、哈希-链表、哈希-跳表等。
-*hash_cuckoo_rep - 基于Cuckoo hashing实现的哈希表，实现MemTableRep接口, HashCuckooRepFactory::CreateMemTableRep方法创建HashCuckooRep；https://en.wikipedia.org/wiki/Cuckoo_hashing
-*hash_linklist_rep - 使用SkipList作为长拉链、LinkList作为默认拉链的哈希表，实现MemTableRep接口，HashLinkListRepFactory::CreateMemTableRep方法创建HashLinkListRep
-*hash_skiplist_rep - 使用SkipList作为拉链的哈希表实现实现MemTableRep接口，HashSkipListRepFactory::CreateMemTableRep方法创建HashSkipListRep
-*skiplistrep - 使用InlineSkipList实现MemTableRep接口，SkipListFactory::CreateMemTableRep方法创建SkipListRep
-*vectorrep - 使用stl::vector实现MemTableRep接口，VectorRepFactory::CreateMemTableRep方法创建VectorRep
+* hash_cuckoo_rep - 基于Cuckoo hashing实现的哈希表，实现MemTableRep接口, HashCuckooRepFactory::CreateMemTableRep方法创建HashCuckooRep；https://en.wikipedia.org/wiki/Cuckoo_hashing
+* hash_linklist_rep - 使用SkipList作为长拉链、LinkList作为默认拉链的哈希表，实现MemTableRep接口，HashLinkListRepFactory::CreateMemTableRep方法创建HashLinkListRep
+* hash_skiplist_rep - 使用SkipList作为拉链的哈希表实现实现MemTableRep接口，HashSkipListRepFactory::CreateMemTableRep方法创建HashSkipListRep
+* skiplistrep - 使用InlineSkipList实现MemTableRep接口，SkipListFactory::CreateMemTableRep方法创建SkipListRep
+* vectorrep - 使用stl::vector实现MemTableRep接口，VectorRepFactory::CreateMemTableRep方法创建VectorRep
 
 ## port * TODO
 跨平台适配代码，使得db代码能够在win, *nix等平台正常编译、构建、运行。
