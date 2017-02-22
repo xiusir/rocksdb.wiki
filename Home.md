@@ -27,8 +27,8 @@ hdfs扩展，使得rocksdb可以在HDFS存储文件。
 对外暴露的headers
 ## java
 Rocksdb的java实现
-## memtable * TODO
-重要的内存数据结构，如跳表、哈希-链表、哈希-跳表等。
+## memtable (第一遍粗读)
+内存型-数据结构，如跳表、哈希-链表、哈希-跳表等。
 * hash_cuckoo_rep - 基于Cuckoo hashing实现的哈希表，实现MemTableRep接口, HashCuckooRepFactory::CreateMemTableRep方法创建HashCuckooRep；https://en.wikipedia.org/wiki/Cuckoo_hashing
 * hash_linklist_rep - 使用SkipList作为长拉链、LinkList作为默认拉链的哈希表，实现MemTableRep接口，HashLinkListRepFactory::CreateMemTableRep方法创建HashLinkListRep
 * hash_skiplist_rep - 使用SkipList作为拉链的哈希表实现实现MemTableRep接口，HashSkipListRepFactory::CreateMemTableRep方法创建HashSkipListRep
