@@ -49,6 +49,9 @@ Rocksdb的java实现
 辅助工具代码，如性能测试、dump测试、回归测试等
 ## util * TODO
 辅助功能代码
-* aligned_buffer.h - 管理一块对齐的内存buffer，主要用于direct I/O。
+* aligned_buffer.h - AlignedBuffer管理一块对齐的内存buffer，主要用于direct I/O。
+* allocator.h - Allocator内存分配器的接口定义。
+* arena.h,arena.cc - Arena实现了内存分配器接口Allocator。是个简单的内存分配器，支持huge page，不支持内存回收，仅当分配器析构时释放其管理的内存块。
+
 ## utilities * TODO
 Rocksdb的各种附加功能特性，没有细看。。。
