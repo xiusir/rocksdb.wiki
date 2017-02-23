@@ -52,6 +52,8 @@ Rocksdb的java实现
 * aligned_buffer.h - AlignedBuffer管理一块对齐的内存buffer，主要用于direct I/O。
 * allocator.h - Allocator内存分配器的接口定义。
 * arena.h,arena.cc - Arena实现了内存分配器接口Allocator。是个简单的内存分配器，支持huge page，不支持内存回收，仅当分配器析构时释放其管理的内存块。
+* autovector.h - autovector 模仿stl::vector的高效数据结构，禁用了部分stl::vector的特性。其利用预分配的栈内存作为vector，对小数组可以达到更好的性能。其实就是把局部作用于的 char x[Size]; 包装成vector来用，性能更好。
+
 
 ## utilities * TODO
 Rocksdb的各种附加功能特性，没有细看。。。
