@@ -56,6 +56,7 @@ Rocksdb的java实现
 * bloom.cc - FullFilterBitsBuilder根据输入的一组key构造一个filter；FullFilterBitsReader使用filter查询key是否命中；BloomFilterPolicy实现了另一个filter，同时对外提供了FullFilter的Builder,Reader的接口。感觉这段代码有点丑啊...
 * cf_options.h,cf_options.cc - ImmutableCFOptions定义了不可变的配置项；MutableCFOptions可变配置项
 * channel.h - channel 一个线程安全的队列std::Queue<T> ...
+* clock_cache.h,clock_cache.cc - ClockCache, NewClockCache CLOCK算法的一种Cache实现，在并发性能上比LRUCache更具优势。 TODO：并发设计需要继续学习，并考虑是否可以去掉全局mutex？
 
 ## utilities * TODO
 Rocksdb的各种附加功能特性，没有细看。。。
