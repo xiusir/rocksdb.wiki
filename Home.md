@@ -58,6 +58,10 @@ Rocksdb的java实现
 * channel.h - channel 一个线程安全的队列std::Queue<T> ...
 * clock_cache.h,clock_cache.cc - ClockCache, NewClockCache CLOCK算法的一种Cache实现，在并发性能上比LRUCache更具优势。 TODO：并发设计需要继续学习，并考虑是否可以去掉全局mutex？
 * coding.h,coding.cc uint32,uint64的Varint编码解码函数，目的是小整数压缩节省空间。
+* compaction_job_stats_impl.cc
+* comparator.cc
+* compression.h 一些第三方压缩函数的接口封装。
+* concurrent_arena.h,concurrent_arena.cc  ConcurrentArena适用于多线程环境下的并发内存管理器，对Arena进行了补充，为每个线程预留了小块内存池，提升小内存申请速度。
 
 ## utilities * TODO
 Rocksdb的各种附加功能特性，没有细看。。。
