@@ -62,6 +62,11 @@ Rocksdb的java实现
 * comparator.cc
 * compression.h 一些第三方压缩函数的接口封装。
 * concurrent_arena.h,concurrent_arena.cc  ConcurrentArena适用于多线程环境下的并发内存管理器，对Arena进行了补充，为每个线程预留了小块内存池，提升小内存申请速度。
+* crc32c.h,crc32c.cc  Extend计算一段数据的CRC32校验码。
+* db_options.h,db_options.cc  ImmutableDBOptions,MutableDBOptions 配置项
+* delete_scheduler.h,delete_scheduler.cc 文件删除控制器，将文件移动到垃圾目录并控制文件删除的速度，短时间内大量删除文件导致系统性能不稳定。
+* dynamic_bloom.h,dynamic_bloom.cc  DynamicBloom 动态BloomFilter，随时添加key。
+
 
 ## utilities * TODO
 Rocksdb的各种附加功能特性，没有细看。。。
