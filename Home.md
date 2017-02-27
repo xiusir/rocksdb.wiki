@@ -57,7 +57,7 @@ Rocksdb的java实现
 * cf_options.h,cf_options.cc - ImmutableCFOptions定义了不可变的配置项；MutableCFOptions可变配置项
 * channel.h - channel 一个线程安全的队列std::Queue<T> ...
 * clock_cache.h,clock_cache.cc - ClockCache, NewClockCache CLOCK算法的一种Cache实现，在并发性能上比LRUCache更具优势。 TODO：并发设计需要继续学习，并考虑是否可以去掉全局mutex？
-* coding.h,coding.cc uint32,uint64的Varint编码解码函数。
+* coding.h,coding.cc uint32,uint64的Varint编码解码函数，目的是小整数压缩节省空间。
 
 ## utilities * TODO
 Rocksdb的各种附加功能特性，没有细看。。。
