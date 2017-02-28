@@ -75,6 +75,12 @@ Rocksdb的java实现
 * file_reader_writer.h,file_reader_writer.cc  FileReader,FileWriter抽象层的文件读写逻辑，不关心底层系统类型。
 * file_util.h,file_util.cc  文件复制、删除等操作。
 * filter_policy.cc 
+* hash.h,hash.cc  Hash, BloomHash, GetSliceHash, SliceHasher
+* hash_map.h  HashMap 功能与std::unordered_map相似，实现中避免频繁地内存的申请、释放。内部是一个std::array<autovector<std::pair, 1>, bucketsize>的结构。
+* heap.h  BinaryHeap 为多路归并排序优化的heap。pop操作效率更高，提供了replace_top方法比std的pop+push更好。这个heap用在RocksDB的L0层数据compaction，每个L0层文件包含的key都是顺序上非常相近的。
+* histogram.h,histogram.cc Histogram 动态柱状统计，对整数按基数进行分桶计数，支持平均值、标准差、百分位数等统计函数。
+* histogram_windowing.h,histogram_windowing.cc  HistogramWindowingImpl 按固定的时间窗口进行动态分桶统计
+* instrumented_mutex.h,instrumented_mutex.cc  InstrumentedMutexLock 对port::Mutex的封装，提供了计时统计功能，通过析构方法执行unlock。instrumented是什么鬼？
 
 
 ## utilities * TODO
