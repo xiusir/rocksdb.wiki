@@ -66,6 +66,15 @@ Rocksdb的java实现
 * db_options.h,db_options.cc  ImmutableDBOptions,MutableDBOptions 配置项
 * delete_scheduler.h,delete_scheduler.cc 文件删除控制器，将文件移动到垃圾目录并控制文件删除的速度，短时间内大量删除文件导致系统性能不稳定。
 * dynamic_bloom.h,dynamic_bloom.cc  DynamicBloom 动态BloomFilter，随时添加key。
+* env.cc,
+* env_chroot.h,env_chroot.cc  NewChrootEnv ?
+* env_hdfs.cc  NewHdfsEnv,HdfsEnv的实现：hdfs 文件接口的封装。
+* env_posix.cc  PosixEnv的实现： posix 文件接口、线程接口的封装。
+* event_logger.h,event_logger.cc  事件日志记录器EventLogger。
+* fault_injection_test_env.h,fault_injection_test_env.cc  
+* file_reader_writer.h,file_reader_writer.cc  FileReader,FileWriter抽象层的文件读写逻辑，不关心底层系统类型。
+* file_util.h,file_util.cc  文件复制、删除等操作。
+* filter_policy.cc 
 
 
 ## utilities * TODO
