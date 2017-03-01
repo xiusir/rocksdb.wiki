@@ -86,6 +86,10 @@ Rocksdb的java实现
 * kv_map.h  KVMap 即std::map<string, string, BytewiseComparator>  BytewiseComparator按字节序比较大小。
 * log_buffer.h,log_buffer.cc  LogBuffer 日志缓存器，支持将缓存的日志批量写入Logger。
 * logging.h,logging.cc 日志打印时需要的一些字符串格式转换函数。
-* lru_cache.h,lru_cache.cc LRUCache LRU算法实现，支持高低两个级别。
+* lru_cache.h,lru_cache.cc  LRUCache LRU算法实现，支持高低两个级别。
+* memenv.cc  MemEnv 将内存封装成文件读写接口。
+* memory_usage.h  近似计算std::unordered_map的内存使用量。
+* mock_env.h,mock_env.cc  MockEnv ?
+* murmurhash.h,murmurhash.cc murmur_hash google提出的一种hash算法 
 ## utilities * TODO
 Rocksdb的各种附加功能特性，没有细看。。。
