@@ -81,6 +81,10 @@ Rocksdb的java实现
 * histogram.h,histogram.cc Histogram 动态柱状统计，对整数按基数进行分桶计数，支持平均值、标准差、百分位数等统计函数。
 * histogram_windowing.h,histogram_windowing.cc  HistogramWindowingImpl 按固定的时间窗口进行动态分桶统计
 * instrumented_mutex.h,instrumented_mutex.cc  InstrumentedMutexLock 对port::Mutex的封装，提供了计时统计功能，通过析构方法执行unlock。instrumented是什么鬼？
+* io_posix.h,io_posix.cc  SequentialFile,RandomAccessFile,WritableFile接口的posix实现，支持directio,mmap等方式。
+* iostats_context_imp.h,iostats_context.cc  IOStatsContext的部分函数实现，没看懂是什么用途。。
+* kv_map.h  KVMap 即std::map<string, string, BytewiseComparator>  BytewiseComparator按字节序比较大小。
+* log_buffer.h,log_buffer.cc  LogBuffer 日志缓存器，支持将缓存的日志批量写入Logger。
 
 
 ## utilities * TODO
