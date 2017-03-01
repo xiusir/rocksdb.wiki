@@ -85,7 +85,7 @@ Rocksdb的java实现
 * iostats_context_imp.h,iostats_context.cc  IOStatsContext的部分函数实现，没看懂是什么用途。。
 * kv_map.h  KVMap 即std::map<string, string, BytewiseComparator>  BytewiseComparator按字节序比较大小。
 * log_buffer.h,log_buffer.cc  LogBuffer 日志缓存器，支持将缓存的日志批量写入Logger。
-
-
+* logging.h,logging.cc 日志打印时需要的一些字符串格式转换函数。
+* lru_cache.h,lru_cache.cc LRUCache LRU算法实现，支持高低两个级别。
 ## utilities * TODO
 Rocksdb的各种附加功能特性，没有细看。。。
