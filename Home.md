@@ -97,7 +97,7 @@ Rocksdb的java实现
 * perf_step_timer.h  PerfStepTimer用于性能测试的计时器。
 * posix_logger.h  PosixLogger 使用posix文件接口的日志。
 * random.h,random.cc  Random,Random64 简单的伪随机数生成器
-* rate_limiter.h,rate_limiter.cc  支持高低优先级的流量限速器
+* rate_limiter.h,rate_limiter.cc  GenericRateLimiter 支持高低优先级的流量限速器
 
 ## utilities * TODO
 Rocksdb的各种附加功能特性，没有细看。。。
