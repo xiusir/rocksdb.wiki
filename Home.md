@@ -90,6 +90,14 @@ Rocksdb的java实现
 * memenv.cc  MemEnv 将内存封装成文件读写接口。
 * memory_usage.h  近似计算std::unordered_map的内存使用量。
 * mock_env.h,mock_env.cc  MockEnv ?
-* murmurhash.h,murmurhash.cc murmur_hash google提出的一种hash算法 
+* murmurhash.h,murmurhash.cc murmur_hash google提出的一种hash算法
+* mutexlock.h  MutexLock、ReadLock、ReadUnlock、WriteLock 辅助类，封装系统mutex,rwlock，构造方法加锁、析构方法释放锁；SpinLock 使用原子操作实现自旋锁，在低竞争的场景下性能非常好。
+* options.cc,options_helper.cc,options_helper.h,options_parser.cc,options_parser.h,options_sanity_check.cc,options_sanity_check.h
+* perf_context_imp.h,perf_context.cc,perf_level_imp.h,perf_level.cc
+* perf_step_timer.h  PerfStepTimer用于性能测试的计时器。
+* posix_logger.h  PosixLogger 使用posix文件接口的日志。
+* random.h,random.cc  Random,Random64 简单的伪随机数生成器
+* rate_limiter.h,rate_limiter.cc  支持高低优先级的流量限速器
+
 ## utilities * TODO
 Rocksdb的各种附加功能特性，没有细看。。。
