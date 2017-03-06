@@ -24,8 +24,10 @@
 ## hdfs
 hdfs扩展，使得rocksdb可以在HDFS存储文件。
 
-### include * TODO
-对外暴露的headers
+## include 对外暴露的headers
+* rocksdb/slice.h Slice 内存块封装类。将一块内存封装成一个Slice，方便函数间传递，本身不负责内存申请、释放。SliceParts 多个连续Slice对象组成的集合。
+* rocksdb/slice_transform.h Slice转换器的纯虚类。 没搞懂使用场景...
+* rocksdb/status.h  全局状态定义。
 
 
 ## java
@@ -98,6 +100,17 @@ Rocksdb的java实现
 * posix_logger.h  PosixLogger 使用posix文件接口的日志。
 * random.h,random.cc  Random,Random64 简单的伪随机数生成器
 * rate_limiter.h,rate_limiter.cc  GenericRateLimiter 支持高低优先级的流量限速器
+* sharded_cache.h,sharded_cache.cc  ShardedCache基类，分片式缓存，将key哈希到一个Shard后进行读写查，避免单Cache的多线程竞争。
+* slice.cc  Slice、SliceTransform类实现以及相关辅助函数。
+* sst_file_manager_impl.h,sst_file_manager_impl.cc SstFileManagerImpl 追踪SST文件、控制删除速率。
+* statistics.h,statistics.cc  各种计时器耗时的柱状统计类，没看懂做什么...
+* status.cc,status_message.cc  全局状态定义。
+* stderr_logger.h  StderrLogger stderr的日志类。
+* stop_watch.h  StopWatch,StopWatchNano 计时器类，将耗时存入参数中。
+* string_util.h,string_util.cc  StringSplit字符串切分；ToString将非字符串类型转为std::string。
+* sync_point.h,sync_point.cc  SyncPoint 复现线程竞争的辅助类。在DEBUG模式下， 开发者利用TEST_SYNC_POINT(x)指定同步点，同步点即线程执行流中的一个代码位置。单元测试时，同步点之间的执行顺序可以被追踪，复现一个期望的线程竞争场景。
+* testharness.h,testharness.cc  单元测试辅助函数
+* testutil.h,testutil.cc  单元测试辅助代码。
 
 ## utilities * TODO
 Rocksdb的各种附加功能特性，没有细看。。。
