@@ -111,6 +111,7 @@ Rocksdb的java实现
 * sync_point.h,sync_point.cc  SyncPoint 复现线程竞争的辅助类。在DEBUG模式下， 开发者利用TEST_SYNC_POINT(x)指定同步点，同步点即线程执行流中的一个代码位置。单元测试时，同步点之间的执行顺序可以被追踪，复现一个期望的线程竞争场景。
 * testharness.h,testharness.cc  单元测试辅助函数
 * testutil.h,testutil.cc  单元测试辅助代码。
+* thread_local.h,thread_local.cc  ThreadLocalPtr 线程本地存储。利用__thread为每个线程维护一个独立的ThreadData。
 
 ## utilities * TODO
 Rocksdb的各种附加功能特性，没有细看。。。
