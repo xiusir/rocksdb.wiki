@@ -24,11 +24,24 @@
 ## hdfs
 hdfs扩展，使得rocksdb可以在HDFS存储文件。
 
-## include 对外暴露的headers
-* rocksdb/slice.h Slice 内存块封装类。将一块内存封装成一个Slice，方便函数间传递，本身不负责内存申请、释放。SliceParts 多个连续Slice对象组成的集合。
-* rocksdb/slice_transform.h Slice转换器的纯虚类。 没搞懂使用场景...
-* rocksdb/status.h  全局状态定义。
-* rocksdb/thread_status.h  线程状态定义
+## include/rocksdb/ 对外暴露的headers
+* c.h  C风格的类型定义和函数声明。大量的C风格函数，估计看完其他代码才能搞懂每部分函数的功能。。。
+* cache.h  Cache的基类，支持LRUCache、ClockCache两种实现。
+* compaction_filter.h  CompactionFilter功能是提供接口可在compaction过程中修改或删除key-value对。应用程序使用CompactionFilter定义对数据的调整，compaction过程可加载CompactionFilter，对每个key调用Filter方法。
+* compaction_job_stats.h  compaction任务的统计数据。
+* comparator.h  Slice比较函数，支持BytewiseComparator、ReverseBytewiseComparator
+* convenience.h  DBOptions操作的辅助函数
+* db.h DB的类定义, RocksDB的主要接口。
+* db_dump_tool.h  DbDumpTool DB的dump工具。
+* env.h  Env 系统环境句柄，包括文件管理、线程调度、日志等功能。
+* experimental.h  性能测试、对比实验的代码。
+
+* slice.h Slice 内存块封装类。将一块内存封装成一个Slice，方便函数间传递，本身不负责内存申请、释放。SliceParts 多个连续Slice对象组成的集合。
+* slice_transform.h Slice转换器的纯虚类。 没搞懂使用场景...
+* status.h  全局状态定义。
+* thread_status.h  线程状态定义
+
+
 
 ## java
 Rocksdb的java实现
