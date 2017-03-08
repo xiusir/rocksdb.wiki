@@ -28,7 +28,7 @@ hdfs扩展，使得rocksdb可以在HDFS存储文件。
 * rocksdb/slice.h Slice 内存块封装类。将一块内存封装成一个Slice，方便函数间传递，本身不负责内存申请、释放。SliceParts 多个连续Slice对象组成的集合。
 * rocksdb/slice_transform.h Slice转换器的纯虚类。 没搞懂使用场景...
 * rocksdb/status.h  全局状态定义。
-
+* rocksdb/thread_status.h  线程状态定义
 
 ## java
 Rocksdb的java实现
@@ -112,6 +112,13 @@ Rocksdb的java实现
 * testharness.h,testharness.cc  单元测试辅助函数
 * testutil.h,testutil.cc  单元测试辅助代码。
 * thread_local.h,thread_local.cc  ThreadLocalPtr 线程本地存储。利用__thread为每个线程维护一个独立的ThreadData。
+* thread_operation.h  线程状态定义
+* thread_status_impl.cc 线程状态辅助函数
+* thread_status_updater.h,thread_status_updater.cc  线程状态更新，没搞懂这套thread代码的目的。。。
+* thread_status_util.h,thread_status_util.cc  更新thread-local的线程状态。
+* threadpool_imp.h,threadpool_imp.cc  一个ThreadPool，使用ThreadStatusUtil维护线程状态。
+* xfunc.h,xfunc.cc  单元测试辅助代码
+* xxhash.h,xxhash.cc  速度极快的哈希算法，速度是其他常用哈希算法的几倍(MD5的16倍)，而且哈希效果非常好、与MD5,SHA1,MumurHash相当。代码确实简单性能高，但没看出来为什么效果好。大概做法是每4个字节和素数相乘，结果做bitwise翻转，再乘素数，每隔16字节对位求和后翻转再求和，最后进行移位、异或、乘素数等计算，不需要查表附加空间非常少，所以性能很好。
 
 ## utilities * TODO
 Rocksdb的各种附加功能特性，没有细看。。。
