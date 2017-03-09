@@ -35,13 +35,40 @@ hdfs扩展，使得rocksdb可以在HDFS存储文件。
 * db_dump_tool.h  DbDumpTool DB的dump工具。
 * env.h  Env 系统环境句柄，包括文件管理、线程调度、日志等功能。
 * experimental.h  性能测试、对比实验的代码。
-
+* filter_policy.h  数据过滤策略，遍历数据时可通过FilterPolicy筛选自己需要的数据。
+* flush_block_policy.h  确定何时将数据flush到硬盘。
+* iostats_context.h  io性能数据上下文结构。
+* iterator.h  Iterator 遍历keyvalue的迭代器接口。
+* ldb_tool.h  辅助函数
+* listener.h  EventListener 包含一系列回调函数，与RocksDB的动作相关联。这些回调函数不宜占用过多时间，因为会阻塞RocksDB的正常运转。
+* memtablerep.h  MemTableRep MemTable数据结构 没看懂。。。
+* merge_operator.h  MergeOperator merge操作
+* metadata.h  元数据的数据结构，包括Column Family，Level，SstFile
+* options.h  各种配置的数据结构。
+* perf_context.h 用于性能指标统计的上下文结构。
+* perf_level.h  性能统计辅助函数。
+* persistent_cache.h  持久的缓存结构，用于缓存IO page。
+* rate_limiter.h 磁盘写操作的限速器，主要针对Flush和Compaction动作限速。
 * slice.h Slice 内存块封装类。将一块内存封装成一个Slice，方便函数间传递，本身不负责内存申请、释放。SliceParts 多个连续Slice对象组成的集合。
 * slice_transform.h Slice转换器的纯虚类。 没搞懂使用场景...
+* snapshot.h  处于特定状态的DB的句柄。Snapshot
+* sst_dump_tool.h  啥都没有。
+* sst_file_manager.h  SstFileManager  追踪SST文件、控制删除速率。
+* sst_file_writer.h  SstFileWriter 创建Sst文件，这些文件后续会被添加到DB中。
+* statistics.h  各种统计项定义。
 * status.h  全局状态定义。
+* table.h  TableReader,TableBuilder table相关数据结构。
+* table_properties.h  table属性
 * thread_status.h  线程状态定义
-
-
+* threadpool.h  线程池接口
+* transaction_log.h  没搞懂。。。
+* types.h  SequenceNumber 即uint64_t
+* universal_compaction.h  compaction配置类
+* wal_filter.h  WAL日志的恢复过程(redo)。
+* write_batch.h  批量写入操作，将一批写操作 原子地实施到DB。
+* write_batch_base.h  批量写的基本操作接口。
+* write_buffer_manager.h  WriteBufferManager Memtable固化后的缓冲区管理者。
+* utilities/*  TODO... ...
 
 ## java
 Rocksdb的java实现
