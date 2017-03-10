@@ -85,7 +85,8 @@ Rocksdb的java实现
 
 ## table * 存储层 table, block 的代码实现
 * adaptive_table_factory.h,adaptive_table_factory.cc  AdaptiveTableFactory 自适应的table工厂。根据输入文件的Footer的数字生成对应的TableBuilder,TableReader。
-* block.h,block.cc  Block类，描述数据在Block的组织形式和遍历、查找方法。这里的PrefixSeek很奇怪，效果和BinarySeek不同，但用在同一个场景中。感觉PrefixSeek没有被用到，也没有测过。。。
+* block.h,block.cc  Block类，描述数据在Block的组织形式和遍历、查找方法。这里的PrefixSeek很奇怪，效果和BinarySeek不同，但用在同一个场景中。感觉PrefixSeek没有被用到，也没有测过。。。我初步推断BlockIter::Seek在PrefixSeek的分支会有bug。
+* block_prefix_index.h,block_prefix_index.cc  BlockPrefixIndex 为index block查询优化而设计的前缀索引。将所有restart point的key截断取前缀，形成<prefix, restart_idx_, num_restart_point_for_prefix>，进一步地构建成以prefix为key的拉链，即<prefix, List<restart_idx_>>。
 
 ## third-party
 第三方代码，辅助工具，如gtest, fbson。
