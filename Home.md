@@ -82,8 +82,10 @@ Rocksdb的java实现
 
 ## port * TODO
 跨平台适配代码，使得db代码能够在win, *nix等平台正常编译、构建、运行。
-## table * TODO
-存储层 table, block 的代码实现
+
+## table * 存储层 table, block 的代码实现
+* adaptive_table_factory.h,adaptive_table_factory.cc  AdaptiveTableFactory 自适应的table工厂。根据输入文件的Footer的数字生成对应的TableBuilder,TableReader。
+* block.h,block.cc  Block类，描述数据在Block的组织形式和遍历、查找方法。这里的PrefixSeek很奇怪，效果和BinarySeek不同，但用在同一个场景中。感觉PrefixSeek没有被用到，也没有测过。。。
 
 ## third-party
 第三方代码，辅助工具，如gtest, fbson。
