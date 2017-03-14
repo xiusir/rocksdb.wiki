@@ -87,6 +87,24 @@ Rocksdb的java实现
 * adaptive_table_factory.h,adaptive_table_factory.cc  AdaptiveTableFactory 自适应的table工厂。根据输入文件的Footer的数字生成对应的TableBuilder,TableReader。
 * block.h,block.cc  Block类，描述数据在Block的组织形式和遍历、查找方法。这里的PrefixSeek很奇怪，效果和BinarySeek不同，但用在同一个场景中。感觉PrefixSeek没有被用到，也没有测过。。。我初步推断BlockIter::Seek在PrefixSeek的分支会有bug。
 * block_prefix_index.h,block_prefix_index.cc  BlockPrefixIndex 为index block查询优化而设计的前缀索引。将所有restart point的key截断取前缀，形成<prefix, restart_idx_, num_restart_point_for_prefix>，进一步地构建成以prefix为key的拉链，即<prefix, List<restart_idx_>>。
+* block_builder.h,block_builder.cc BlockBuilder 将依次传入的<key,value>按Block格式保存到Slice。
+* filter_block.h  FilterBlockBuilder将Filter转为Slice, FilterBlockReader从SST中解析出filter
+* table_builder.h  TableBuilder定义创建Table的接口，Table即不可变的有序key-value序列。
+* table_reader.h  TableReader定义访问Table的接口。 每种类型的Table都需要实现TableBuilder,TableReader,TableFactory接口。
+* bloom_block.h,bloom_block.cc  构建DynamicBloom然后将数据保存到Slice
+* flush_block_policy.cc  FlushBlockBySizePolicy 根据累积的数据量确定是否将数据作为一个Block进行Flush的策略。
+* format.h,format.cc  BlockHandle指向data block或meta block的指针, Footer 保存在每个table文件末尾的固定长度的信息（包含metaindex指针和index指针）。BlockContents 包含实际block数据的结构体。
+* full_filter_block.h,full_filter_block.cc FilterBlockBuilder的一种实现，利用FilterBitsBuilder将key和prefix全部保存到Slice。FilterBlockReader的一种实现，从BlockContents中解析出Filter，利用FilterBitsReader判断key是否可能匹配。
+* get_context.h,get_context.cc  GetContext 没搞懂，大概是数据访问过程中保存上下文的类。
+* internal_iterator.h  InternalIterator table内部迭代器的接口定义。
+* iterator_wrapper.h  对InternalIterator进行了封装，缓存了valid, key的结果，避免频繁的虚函数调用，性能更好？
+* iterator.cc  定义特殊的迭代器，如Empty, Error。
+* iter_heap.h  IteratorWrapper的最大/最小比较器。
+* merging_iterator.h,merging_iterator.h  MergingIteratorBuilder, NewMergingIterator， 将多个迭代器组合在一起封装成一个迭代器对象，利用BinaryHeap使得新的迭代器遍历的key依然是有序的。
+* meta_blocks.h,meta_blocks.cc  MetaIndexBuilder,PropertyBlockBuilder 利用BlockBuilder创建meta,property数据块。MetaIndexBlock的每条数据对应一个meta数据块的位置，PropertyBlock就是其中一种meta数据块。
+* mock_table.h,mock_table.cc MockTable* 用于单元测试。
+* persistent_cache_helper.h,persistent_cache_helper.cc  PersistentCacheHelper 将BlockContents和对应的CacheKey放入persistent_cache的辅助函数。没搞懂是用于什么场景？
+
 
 ## third-party
 第三方代码，辅助工具，如gtest, fbson。
