@@ -108,7 +108,8 @@ Rocksdb的java实现
 * sst_file_writer.cc  SstFileWriter的实现，将KeyValue数据写入sst文件。TODO 以后再细看
 * sst_file_writer_collectors.h  SstFileWriterPropertiesCollector 收集保存SstFileWriter生成的table属性
 * two_level_iterator.h,two_level_iterator.h  TwoLevelIterator 包含一个索引迭代器，指向一组有序的block，TwoLevelIterator将所有block的数据视为一个整体，按顺序依次访问KeyValue。
-* block_based_table_factory.h,block_based_table_factory.cc BlockBasedTableFactory用于创建BlockBasedTable{Builder,Reader}
+* block_based_table_factory.h,block_based_table_factory.cc  BlockBasedTableFactory用于创建BlockBasedTable{Builder,Reader}
+* block_based_table_builder.h,block_based_table_builder.cc  BlockBasedTableBuilder用于把table的keyvalue数据保存到文件，包括IndexBuilder构建index block。
 
 ## third-party
 第三方代码，辅助工具，如gtest, fbson。
