@@ -104,7 +104,11 @@ Rocksdb的java实现
 * meta_blocks.h,meta_blocks.cc  MetaIndexBuilder,PropertyBlockBuilder 利用BlockBuilder创建meta,property数据块。MetaIndexBlock的每条数据对应一个meta数据块的位置，PropertyBlock就是其中一种meta数据块。
 * mock_table.h,mock_table.cc MockTable* 用于单元测试。
 * persistent_cache_helper.h,persistent_cache_helper.cc  PersistentCacheHelper 将BlockContents和对应的CacheKey放入persistent_cache的辅助函数。没搞懂是用于什么场景？
-
+* scoped_arena_iterator.h  ScopedArenaIterator InternalIterator的托管器，析构方法会调用InternalIterator的析构方法。
+* sst_file_writer.cc  SstFileWriter的实现，将KeyValue数据写入sst文件。TODO 以后再细看
+* sst_file_writer_collectors.h  SstFileWriterPropertiesCollector 收集保存SstFileWriter生成的table属性
+* two_level_iterator.h,two_level_iterator.h  TwoLevelIterator 包含一个索引迭代器，指向一组有序的block，TwoLevelIterator将所有block的数据视为一个整体，按顺序依次访问KeyValue。
+* block_based_table_factory.h,block_based_table_factory.cc BlockBasedTableFactory用于创建BlockBasedTable{Builder,Reader}
 
 ## third-party
 第三方代码，辅助工具，如gtest, fbson。
