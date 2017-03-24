@@ -110,6 +110,7 @@ Rocksdb的java实现
 * two_level_iterator.h,two_level_iterator.h  TwoLevelIterator 包含一个索引迭代器，指向一组有序的block，TwoLevelIterator将所有block的数据视为一个整体，按顺序依次访问KeyValue。
 * block_based_table_factory.h,block_based_table_factory.cc  BlockBasedTableFactory用于创建BlockBasedTable{Builder,Reader}
 * block_based_table_builder.h,block_based_table_builder.cc  BlockBasedTableBuilder用于把table的keyvalue数据保存到文件，包括IndexBuilder构建index block。
+* block_based_table_reader.h,block_based_table_reader.cc  BlockBasedTable 大部分方法没看懂。。。
 
 ## third-party
 第三方代码，辅助工具，如gtest, fbson。
